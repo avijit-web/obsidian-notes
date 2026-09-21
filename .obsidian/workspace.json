@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "resources/react interview questions.md",
+                "file": "resources/Mongodb indexing.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "react interview questions"
+              "title": "Mongodb indexing"
             }
           }
         ],
@@ -56,7 +56,9 @@
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical",
-                "autoReveal": false
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
               },
               "icon": "lucide-folder-closed",
               "title": "Files"
@@ -186,8 +188,11 @@
   },
   "active": "a540505176cd8ba0",
   "lastOpenFiles": [
-    "resources/node typescript installation.md",
+    "Untitled 4.base",
+    "Untitled 3.base",
+    "resources/Mongodb indexing.md",
     "resources/react interview questions.md",
+    "resources/node typescript installation.md",
     "resources/mongodb.md",
     "Untitled",
     "Untitled 2.base",
@@ -221,7 +226,6 @@
     "2025-07-18.md",
     "resources/hola.md",
     "resources/second note.md",
-    "Welcome.md",
     "resources",
     "archives",
     "areas",
