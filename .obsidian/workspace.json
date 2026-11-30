@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "resources/database normalization.md",
+                "file": "resources/Infer.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "database normalization"
+              "title": "Infer"
             }
           }
         ],
@@ -186,10 +186,11 @@
       "command-palette:Open command palette": false
     }
   },
-  "active": "b4f71b25dd7f1345",
+  "active": "a3f8e37d4d363858",
   "lastOpenFiles": [
-    "resources/Mongodb indexing.md",
     "resources/database normalization.md",
+    "resources/Infer.md",
+    "resources/Mongodb indexing.md",
     "resources/react interview questions.md",
     "resources/React rendering.md",
     "Untitled 2.base",
@@ -226,7 +227,6 @@
     "Pasted image 20250731131713.png",
     "resources/typescript interfaces.md",
     "2025-07-18.md",
-    "resources/hola.md",
     "resources",
     "archives",
     "areas",
