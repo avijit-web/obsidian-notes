@@ -250,3 +250,170 @@ You don't need to write custom versions of these utilities in normal development
 **Final takeaway:**
 
 `infer` extracts a type from a structure. We can then use that extracted type in further conditional checks or type operations.
+
+
+
+
+
+# TypeScript: Extracting Key and Value Using `infer`
+
+## 1. The Code
+
+```
+type KeyValueSplitter<T extends string> =
+  T extends `${infer K}:${infer V}`
+    ? {
+        key: K
+        value: V
+      }
+    : never
+
+type A = KeyValueSplitter<"name_kyle">
+```
+
+**Note:** The screenshot uses `_` (underscore) as the separator in `"name_kyle"`, but the type checks for `:` (colon). These must match for the example to work.
+
+Corrected version:
+
+```
+type KeyValueSplitter<T extends string> =
+  T extends `${infer K}_${infer V}`
+    ? {
+        key: K
+        value: V
+      }
+    : never
+
+type A = KeyValueSplitter<"name_kyle">
+```
+
+## 2. What Is Happening?
+
+Imagine we have this string:
+
+```
+"name_kyle"
+```
+
+We want TypeScript to split it into two parts:
+
+- `name` → key
+    
+- `kyle` → value
+    
+
+Instead of manually splitting the string, we use `infer` to let TypeScript extract both parts.
+
+## 3. Understanding the Code
+
+### Step 1: `T extends string`
+
+```
+T extends string
+```
+
+This means the generic type `T` must be a string.
+
+### Step 2: The Template Literal Type
+
+```
+T extends `${infer K}_${infer V}`
+```
+
+This checks whether `T` matches a string pattern containing an underscore.
+
+- `infer K` captures everything before the underscore.
+    
+- `infer V` captures everything after the underscore.
+    
+
+For example:
+
+```
+"name_kyle"
+```
+
+TypeScript extracts:
+
+```
+K = "name"
+V = "kyle"
+```
+
+### Step 3: Return an Object
+
+```
+? {
+    key: K
+    value: V
+  }
+```
+
+If the string matches the pattern, TypeScript creates an object type using the extracted values.
+
+The result becomes:
+
+```
+{
+  key: "name"
+  value: "kyle"
+}
+```
+
+### Step 4: Otherwise, Return `never`
+
+```
+: never
+```
+
+If the string doesn't match the expected pattern, TypeScript returns `never`.
+
+`never` means there is no valid type to return in this case.
+
+## 4. More Examples
+
+```
+type A = KeyValueSplitter<"name_kyle">
+
+// Result:
+// {
+//   key: "name"
+//   value: "kyle"
+// }
+
+type B = KeyValueSplitter<"age_25">
+
+// Result:
+// {
+//   key: "age"
+//   value: "25"
+// }
+
+type C = KeyValueSplitter<"hello">
+
+// Result: never
+```
+
+## 5. The Main Concept to Remember
+
+`infer` allows TypeScript to **extract and capture a type from a pattern**.
+
+Here:
+
+```
+`${infer K}_${infer V}`
+```
+
+TypeScript looks for the underscore and extracts the parts on either side.
+
+Think of it like this:
+
+|Code|Meaning|
+|---|---|
+|`infer K`|Capture the part before `_`|
+|`infer V`|Capture the part after `_`|
+|`?`|What to return if the pattern matches|
+|`:`|What to return if the pattern doesn't match|
+|`never`|No valid matching type|
+
+**Remember:** `infer` is commonly used inside conditional types to extract information from another type.

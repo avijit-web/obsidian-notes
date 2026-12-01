@@ -1,5 +1,6 @@
 {
   "enabledCssSnippets": [
     "color-notes"
-  ]
+  ],
+  "showRibbon": true
 }
