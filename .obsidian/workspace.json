@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "resources/Typescript mapped keys.md",
+                "file": "resources/mondogb esr guideline.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Typescript mapped keys"
+              "title": "mondogb esr guideline"
             }
           }
         ]
@@ -173,11 +173,12 @@
   },
   "active": "583e51807e089a81",
   "lastOpenFiles": [
+    "resources/node js child processes.md",
+    "resources/Typescript mapped keys.md",
     "resources/Infer.md",
     "resources/database normalization.md",
     "resources/advance curry implementation.md",
     "resources/Idempotency.md",
-    "resources/Typescript mapped keys.md",
     "resources/Mongodb indexing.md",
     "resources/react interview questions.md",
     "resources/React rendering.md",
@@ -198,7 +199,6 @@
     "resources/Docker compose.md",
     "resources/typescript node js typeorm.md",
     "resources/regex basics.md",
-    "resources/node js child processes.md",
     "resources/Linked List.md",
     "resources/linked list problems.md",
     "resources/web design principals.md",
